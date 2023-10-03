@@ -22,7 +22,7 @@
 * ```DELETE /api/users/:userId/servers/:serverId``` - remove non-owner user from a server
 
 ### Channel Routes:
-* ```GET /api/channels/:channelId``` - get details of a specific channel
+* ```GET /api/channels/:channelId``` - returns details of a specific channel
 * ```POST /api/servers/:serverId/channels``` - create a new channel (if user has permission)
 * ```PUT /api/channels/:channelId``` update channel details (if user has permission)
 * ```DELETE /api/channels/:channelId``` delete a channel (if user has permission)
