@@ -1,4 +1,4 @@
-# [Postgres Database Schema](https://github.com/appacademy/bluebird/wiki/schema#postgres-database-schema)
+# PostgreSQL Schema
 ## users
 | column name       | data type | constraints               |
 |-------------------|-----------|---------------------------|
@@ -8,12 +8,13 @@
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, unique, indexed |
 | `avatar_url`      | string    |                           |
-| `created_at`      | datetime  | not null, default NOW()   |
+| `created_at`      | datetime  | not null                  |
 - index on `username, unique: true`
 - index on `email, unique: true`
 - `has_many :servers, through :server, class_name :user_server`
 - `belongs_to :server`
 - `has_many :messages`
+- `has_many :direct_messages, through :friends`
 ## servers
 | column name  | data type | constraints                |
 |--------------|-----------|----------------------------|
@@ -21,19 +22,10 @@
 | `name`       | string    | not null                   |
 | `owner_id`   | bigint    | not null, indexed          |
 | `icon_url`   | string    |                            |
-| `created_at` | datetime  | not null, default NOW()    |
+| `created_at` | datetime  | not null                   |
 - `has_many :users`
 - `has_many :channels`
 - `has_many :moderators, through :moderator`
-## user_server
-| column name | data type | constraints           |
-|-------------|-----------|-----------------------|
-| `id`        | bigint    | not null, primary key |
-| `user_id`   | bigint    | not null, indexed     |
-| `server_id` | bigint    | not null, indexed     |
-- `belongs_to :server`
-- `belongs_to :moderator`
-- index on `[:server_id, :user_id], unique: true`
 ## channels
 | column name | data type | constraints             |
 |-------------|-----------|-------------------------|
@@ -41,7 +33,7 @@
 | `server_id` | bigint    | not null                |
 | `name`      | string    | not null                |
 | `type`      | string    | not null                |
-| `created_at`| datetime  | not null, default NOW() |
+| `created_at`| datetime  | not null                |
 - `belongs_to :server`
 - `has_many :messages`
 ## messages
@@ -51,6 +43,35 @@
 | `user_id`    | bigint    | not null                |
 | `channel_id` | bigint    | not null                |
 | `content`    | text      | not null                |
-| `created_at` | datetime  | not null, default NOW() |
+| `created_at` | datetime  | not null                |
 - `belongs_to :user`
 - `belongs_to :channel`
+## direct_messages
+| column name  | data type | constraints             |
+|--------------|-----------|-------------------------|
+| `id`         | bigint    | not null, primary key   |
+| `user_id`    | bigint    | not null                |
+| `channel_id` | bigint    | not null                |
+| `content`    | text      | not null                |
+| `created_at` | datetime  | not null                |
+- `belongs_to :user`
+
+# Join Tables
+## user_server
+| column name | data type | constraints           |
+|-------------|-----------|-----------------------|
+| `id`        | bigint    | not null, primary key |
+| `user_id`   | bigint    | not null, indexed     |
+| `server_id` | bigint    | not null, indexed     |
+- `belongs_to :server`
+- `belongs_to :moderator`
+- index on `[:server_id, :user_id], unique: true`
+## friends
+| column name  | data type | constraints           |
+|--------------|-----------|-----------------------|
+| `id`         | bigint    | not null, primary key |
+| `friend_id`  | bigint    | not null, indexed     |
+| `created_at` | datetime  | not null              |
+- index on `[:id, :friend_id], unique: true`
+- has_many `:direct_messages`
+- belongs_to `:user`
