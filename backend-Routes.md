@@ -45,7 +45,7 @@
 * ```DELETE /api/channels/:channelId/messages/:messageId``` - delete a message in a channel (if user has permission) ```#destroy```
 ## ```direct_messages```
 ### Direct Message Routes:
-* ```GET /api/friends/:friendId/messages``` - returns direct messages with a specific user ```#index```
+* ```GET /api/friends/:friendId/messages``` - returns direct messages with a specific user ```#show```
 * ```POST /api/friends/:friendId/messages``` - create new direct message ```#create```
 * ```PATCH /api/friends/:friendId/messages/:messageId``` - edit a direct message ```#update```
 * ```DELETE /api/friends/:friendId/messages/:messageId``` - delete a direct message ```#destroy```
