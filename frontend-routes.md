@@ -8,6 +8,8 @@
     - SessionForm
 * /register
     - SessionForm
+
+## Main Application Routes
 * /channels/@me
     - ProfileComponent
     - ServerForm
