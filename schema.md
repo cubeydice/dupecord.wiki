@@ -12,7 +12,6 @@
 - index on `username, unique: true`
 - index on `email, unique: true`
 - `has_many :servers, through :server, class_name :user_server`
-- `belongs_to :server`
 - `has_many :messages`
 - `has_many :direct_messages, through :friends`
 ## servers
@@ -67,11 +66,12 @@
 - `belongs_to :moderator`
 - index on `[:server_id, :user_id], unique: true`
 ## friends
-| column name  | data type | constraints           |
-|--------------|-----------|-----------------------|
-| `id`         | bigint    | not null, primary key |
-| `friend_id`  | bigint    | not null, indexed     |
-| `created_at` | datetime  | not null              |
-- index on `[:id, :friend_id], unique: true`
+| column name    | data type | constraints           |
+|----------------|-----------|-----------------------|
+| `id`           | bigint    | not null, primary key |
+| `friender_id`  | bigint    | not null, indexed     |
+| `friendee_id`  | bigint    | not null, indexed     |
+| `created_at`   | datetime  | not null              |
+- index on `[:friender_id, :friendee_id], unique: true`
 - has_many `:direct_messages`
-- belongs_to `:user`
+- belongs_to `:friender_id`
