@@ -15,6 +15,7 @@
     - ServerForm
     - ServerIndex
     - FriendIndex
+    - FriendShow
     - DirectMessageComponent
     - MessageShow
 * /channels/@me/:userId
