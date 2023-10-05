@@ -15,8 +15,8 @@
 - index on `username, unique: true`
 - index on `email, unique: true`
 - index on `phone_num, unique: true`
-- `has_many :servers, through :server, class_name :user_server`
-- `belongs_to :server, through :server, class_name :user_server`
+- `has_many :servers_joined, through :server, source :user_servers`
+- `has_many :servers`
 - `has_many :messages`
 - `has_many :frienders, through :friends`
 - `has_many :friendees, through :friends`
@@ -25,13 +25,13 @@
 |---------------|-----------|----------------------------|
 | `id`          | bigint    | not null, primary key      |
 | `name`        | string    | not null                   |
-| `moderator_id`| bigint    | not null, indexed          |
+| `owner_id`    | bigint    | not null, indexed          |
 | `icon_url`    | string    |                            |
 | `invite_code` | string    |                            |
 | `created_at`  | datetime  | not null                   |
 - `has_many :users`
 - `has_many :channels`
-- `belongs_to :moderator, through :moderator, class_name :user_server`
+- `belongs_to :owner, class_name :User`
 ## channels
 | column name | data type | constraints             |
 |-------------|-----------|-------------------------|
