@@ -72,6 +72,8 @@
 | `id`        | bigint    | not null, primary key |
 | `user_id`   | bigint    | not null, indexed     |
 | `server_id` | bigint    | not null, indexed     |
+| `group_id`  | bigint    |                       |
+| `created_at`| datetime  | not null              |
 - `belongs_to :server`
 - `belongs_to :moderator`
 - index on `[:server_id, :user_id], unique: true`
