@@ -5,6 +5,7 @@
 | `id`              | bigint    | not null, primary key     |
 | `username`        | string    | not null, unique, indexed |
 | `email`           | string    | not null, unique, indexed |
+| `phone_num`       | string    |                            |
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, unique, indexed |
 | `avatar_url`      | string    |                           |
@@ -14,21 +15,23 @@
 | `created_at`      | datetime  | not null                  |
 - index on `username, unique: true`
 - index on `email, unique: true`
+- index on `phone_num, unique: true`
 - `has_many :servers, through :server, class_name :user_server`
+- `belongs_to :server, through :server, class_name :user_server`
 - `has_many :messages`
 - `has_many :direct_messages, through :friends`
 ## servers
-| column name  | data type | constraints                |
-|--------------|-----------|----------------------------|
-| `id`         | bigint    | not null, primary key      |
-| `name`       | string    | not null                   |
-| `owner_id`   | bigint    | not null, indexed          |
-| `icon_url`   | string    |                            |
-| `invite_code`| string    |                            |
-| `created_at` | datetime  | not null                   |
+| column name   | data type | constraints                |
+|---------------|-----------|----------------------------|
+| `id`          | bigint    | not null, primary key      |
+| `name`        | string    | not null                   |
+| `moderator_id`| bigint    | not null, indexed          |
+| `icon_url`    | string    |                            |
+| `invite_code` | string    |                            |
+| `created_at`  | datetime  | not null                   |
 - `has_many :users`
 - `has_many :channels`
-- `has_many :moderators, through :moderator`
+- `belongs_to :moderator, through :moderator, class_name :user_server`
 ## channels
 | column name | data type | constraints             |
 |-------------|-----------|-------------------------|
