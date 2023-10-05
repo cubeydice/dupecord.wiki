@@ -55,11 +55,11 @@
 - `belongs_to :user`
 - `belongs_to :channel`
 ## direct_messages
-| column name  | data type | constraints             |
-|--------------|-----------|-------------------------|
-| `id`         | bigint    | not null, primary key   |
-| `user_id`    | bigint    | not null                |
-| `created_at` | datetime  | not null                |
+| column name    | data type | constraints             |
+|----------------|-----------|-------------------------|
+| `id`           | bigint    | not null, primary key   |
+| `friendship_id`| bigint    | not null                |
+| `created_at`   | datetime  | not null                |
 - `belongs_to :user`
 - `belongs_to :friendship, class_name: friends`
 - `has_many :messages`
