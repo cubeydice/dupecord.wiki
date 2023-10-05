@@ -1,7 +1,7 @@
 Welcome to the dupecord wiki!
 
 # dupecord design docs
-- [Feature List](https://github.com/cubeydice/dupecord/wiki/feature-list)
+- [Feature List](https://github.com/cubeydice/dupecord/wiki/features)
 - [Schema](https://github.com/cubeydice/dupecord/wiki/schema)
 - [Sample State](https://github.com/cubeydice/dupecord/wiki/sample-state)
 - [Frontend Routes and Components](https://github.com/cubeydice/dupecord/wiki/frontend-routes)
