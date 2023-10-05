@@ -8,6 +8,9 @@
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, unique, indexed |
 | `avatar_url`      | string    |                           |
+| `status`          | string    |                           |
+| `bio`             | string    |                           |
+| `pronouns`        | string    |                           |
 | `created_at`      | datetime  | not null                  |
 - index on `username, unique: true`
 - index on `email, unique: true`
@@ -21,6 +24,7 @@
 | `name`       | string    | not null                   |
 | `owner_id`   | bigint    | not null, indexed          |
 | `icon_url`   | string    |                            |
+| `invite_code`| string    |                            |
 | `created_at` | datetime  | not null                   |
 - `has_many :users`
 - `has_many :channels`
@@ -31,7 +35,9 @@
 | `id`        | bigint    | not null, primary key   |
 | `server_id` | bigint    | not null                |
 | `name`      | string    | not null                |
+| `category`  | bigint    | not null                |
 | `type`      | string    | not null                |
+| `topic`     | string    | not null                |
 | `created_at`| datetime  | not null                |
 - `belongs_to :server`
 - `has_many :messages`
