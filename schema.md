@@ -28,9 +28,9 @@
 | `icon_url`    | string    |                            |
 | `invite_code` | string    |                            |
 | `created_at`  | datetime  | not null                   |
-- `has_many :users`
+- `has_many :users, through: :user_servers`
 - `has_many :channels`
-- `belongs_to :owner, class_name :User`
+- `belongs_to :owner`
 ## channels
 | column name | data type | constraints             |
 |-------------|-----------|-------------------------|
