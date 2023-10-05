@@ -29,7 +29,7 @@
 * ```DELETE /api/user_server/:id/users/:id/```- delete a server member ```#destroy```
 
 ## ```channels```
-* ```GET /api/channels/``` - returns index of channels ```#index```
+* ```GET /api/channels/:id``` - returns messages for a channel ```#show```
 * ```POST /api/channels``` - create a new channel (if user has permission) ```#create```
 * ```PATCH /api/channels/:id``` update channel details (if user has permission) ```#update```
 * ```DELETE /api/channels/:id``` delete a channel (if user has permission) ```#destroy```
