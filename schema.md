@@ -5,7 +5,6 @@
 | `id`              | bigint    | not null, primary key     |
 | `username`        | string    | not null, unique, indexed |
 | `email`           | string    | not null, unique, indexed |
-| `phone_num`       | string    |                            |
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, unique, indexed |
 | `avatar_url`      | string    |                           |
