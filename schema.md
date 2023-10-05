@@ -85,4 +85,4 @@
 | `created_at`   | datetime  | not null              |
 - index on `[:friender_id, :friendee_id], unique: true`
 - has_one `:direct_messages`
-- belongs_to `:friend`, class_name :users
+- belongs_to `:friend`, class_name ```:users```
