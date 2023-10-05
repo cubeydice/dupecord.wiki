@@ -14,7 +14,6 @@
 | `created_at`      | datetime  | not null                  |
 - index on `username, unique: true`
 - index on `email, unique: true`
-- index on `phone_num, unique: true`
 - `has_many :servers_joined, through :server, source :user_servers`
 - `has_many :servers`
 - `has_many :messages`
