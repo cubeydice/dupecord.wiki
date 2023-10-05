@@ -19,7 +19,7 @@
 - `has_many :servers, through :server, class_name :user_server`
 - `belongs_to :server, through :server, class_name :user_server`
 - `has_many :messages`
-- `has_many :direct_messages, through :friends`
+- `has_many :friends, through :friends`
 ## servers
 | column name   | data type | constraints                |
 |---------------|-----------|----------------------------|
@@ -63,6 +63,8 @@
 | `content`    | text      | not null                |
 | `created_at` | datetime  | not null                |
 - `belongs_to :user`
+- `belongs_to :friendship, class_name: friends`
+- `has_many :messages`
 
 # Join Tables
 ## user_server
@@ -83,4 +85,4 @@
 | `created_at`   | datetime  | not null              |
 - index on `[:friender_id, :friendee_id], unique: true`
 - has_one `:direct_messages`
-- belongs_to `:friender_id`
+- belongs_to `:friend`, class_name :users
