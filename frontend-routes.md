@@ -9,11 +9,11 @@
 * /register
     - SessionForm
 
-## Main Application Routes
+## Main Application Routes (logged-in)
+* /
+    - SidebarComponent
 * /channels/@me
     - ProfileComponent
-    - ServerForm
-    - ServerIndex
     - FriendIndex
     - FriendShow
     - DirectMessageComponent
@@ -22,6 +22,6 @@
     - ProfileComponent
 * /channels/:serverId/:channelId
     - ChannelShow
+    - ChannelForm
     - MessageShow
     - ServerForm
-    - ChannelForm
