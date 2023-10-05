@@ -47,13 +47,12 @@
 | column name  | data type | constraints             |
 |--------------|-----------|-------------------------|
 | `id`         | bigint    | not null, primary key   |
-| `user_id`    | bigint    | not null                |
-| `channel_id` | bigint    | not null                |
-| `content`    | text      | not null                |
-| `type`       | text      | not null                |
+| `user_id`          | bigint    | not null                |
+| `messageable_id`  | bigint    | not null                |
+| `content`         | text      | not null                |
+| `messageable_type`| text      | not null                |
 | `created_at` | datetime  | not null                |
 - `belongs_to :user`
-- `belongs_to :channel`
 ## direct_messages
 | column name    | data type | constraints             |
 |----------------|-----------|-------------------------|
