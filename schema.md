@@ -51,6 +51,7 @@
 | `user_id`    | bigint    | not null                |
 | `channel_id` | bigint    | not null                |
 | `content`    | text      | not null                |
+| `type`       | text      | not null                |
 | `created_at` | datetime  | not null                |
 - `belongs_to :user`
 - `belongs_to :channel`
@@ -59,8 +60,6 @@
 |--------------|-----------|-------------------------|
 | `id`         | bigint    | not null, primary key   |
 | `user_id`    | bigint    | not null                |
-| `channel_id` | bigint    | not null                |
-| `content`    | text      | not null                |
 | `created_at` | datetime  | not null                |
 - `belongs_to :user`
 - `belongs_to :friendship, class_name: friends`
@@ -84,5 +83,5 @@
 | `friendee_id`  | bigint    | not null, indexed     |
 | `created_at`   | datetime  | not null              |
 - index on `[:friender_id, :friendee_id], unique: true`
-- has_one `:direct_message`, class_name ```:direct_messages```
-- belongs_to `:friend`, class_name ```:users```
+- `has_one :direct_message, class_name :direct_messages`
+- `belongs_to :friend, class_name :users`
