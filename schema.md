@@ -19,7 +19,8 @@
 - `has_many :servers, through :server, class_name :user_server`
 - `belongs_to :server, through :server, class_name :user_server`
 - `has_many :messages`
-- `has_many :friends, through :friends`
+- `has_many :frienders, through :friends`
+- `has_many :friendees, through :friends`
 ## servers
 | column name   | data type | constraints                |
 |---------------|-----------|----------------------------|
@@ -83,7 +84,9 @@
 | `id`           | bigint    | not null, primary key |
 | `friender_id`  | bigint    | not null, indexed     |
 | `friendee_id`  | bigint    | not null, indexed     |
+| `status`       | bigint    | not null, indexed     |
 | `created_at`   | datetime  | not null              |
 - index on `[:friender_id, :friendee_id], unique: true`
 - `has_one :direct_message, class_name :direct_messages`
-- `belongs_to :friend, class_name :users`
+- `belongs_to :friender, class_name :users`
+- `belongs_to :friendee, class_name :users`
