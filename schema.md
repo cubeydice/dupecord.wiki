@@ -82,5 +82,5 @@
 | `friendee_id`  | bigint    | not null, indexed     |
 | `created_at`   | datetime  | not null              |
 - index on `[:friender_id, :friendee_id], unique: true`
-- has_many `:direct_messages`
+- has_one `:direct_messages`
 - belongs_to `:friender_id`
