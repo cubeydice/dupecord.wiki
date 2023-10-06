@@ -4,7 +4,7 @@ dupecord is an instant messaging platform for users to communicate with each oth
 
 ## 1. Hosting (1 day)
 
-## 2. User Authentication and Management (1 days)
+## 2. User Authentication and Management (1 day)
 - Users can create an account and login with their credentials
 - Users can update their profiles (e.g. avatar, bio, pronouns, etc)
 - Users can delete their profiles if they want to leave :'(
