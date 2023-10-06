@@ -44,14 +44,14 @@
 - `belongs_to :server`
 - `has_many :messages`
 ## messages
-| column name  | data type | constraints             |
-|--------------|-----------|-------------------------|
-| `id`         | bigint    | not null, primary key   |
-| `user_id`          | bigint    | not null                |
-| `messageable_id`  | bigint    | not null                |
-| `content`         | text      | not null                |
-| `messageable_type`| text      | not null                |
-| `created_at` | datetime  | not null                |
+| column name       | data type | constraints           |
+|-------------------|-----------|-----------------------|
+| `id`              | bigint    | not null, primary key |
+| `user_id`         | bigint    | not null              |
+| `messageable_id`  | bigint    | not null              |
+| `content`         | text      | not null              |
+| `messageable_type`| text      | not null              |
+| `created_at`      | datetime  | not null              |
 - `belongs_to :user`
 ## direct_messages
 | column name    | data type | constraints             |
@@ -72,7 +72,7 @@
 | `group_id`  | bigint    |                       |
 | `created_at`| datetime  | not null              |
 - `belongs_to :server`
-- `belongs_to :moderator`
+- `belongs_to :user`
 - index on `[:server_id, :user_id], unique: true`
 ## friends
 | column name    | data type | constraints           |
@@ -84,5 +84,5 @@
 | `created_at`   | datetime  | not null              |
 - index on `[:friender_id, :friendee_id], unique: true`
 - `has_one :direct_message, class_name :direct_messages`
-- `belongs_to :friender, class_name :users`
-- `belongs_to :friendee, class_name :users`
+- `belongs_to :friender, class_name :User`
+- `belongs_to :friendee, class_name :User`
