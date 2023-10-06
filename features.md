@@ -1,27 +1,30 @@
 # Feature List
 dupecord, a discord clone
 
-## 1. User Authentication and Management (2 days)
+## 1. User Authentication and Management (1 days)
 - User registration and login
 - Users can use a demo login to try the site
 - Users cannot use main application features (servers/channels/messages) without logging in
 - User profiles with avatars and status
-- Password reset and email verification
 
-## 2. Servers
+## 2. Servers (2 days)
 - Logged in users can create or join servers
+- Owners of channels can customize channel names and descriptions
 - Logged in users can view their joined servers
-- Users can create server announcements and receive notifications
 
-## 3. Channels
+## 3. Channels (2 days)
 - Text channels within servers
+- Owners of servers can create or delete channels
+- Owners can assign a custom category to a channel
 
 ## 4. Real-time Messaging
 Text-based channels for group and private messaging
 - Real-time private direct messaging between friends
 - Real-time messaging within server channels
+- Users can create, edit, or delete their messages
 - Message history and search functionality
 
 ## 5. Friends
-- Activity feed to see friends' online status and activity
-- User presence indicators (online, idle, offline)
+- Users can add or remove friends
+- Users can block other users
+- Friends have a status of 'Invited', 'Pending', or 'Blocked'
