@@ -23,9 +23,9 @@
 * ```DELETE /api/servers/:id``` - delete server (if user is the owner) ```#destroy```
 
 ## ```user_server```
-* ```POST /api/user_server/:id/invite``` - invite a user to a server ```#create```
-* ```POST /api/user_server/:id/join``` - join a server using an invite ```#update```
-* ```DELETE /api/user_server/:id/users/:user_id/```- remove a server member or delete own membership to a server```#destroy```
+* ```POST /api/user_servers/:id/invite``` - invite a user to a server ```#create```
+* ```POST /api/user_servers/:id/join``` - join a server using an invite ```#update```
+* ```DELETE /api/user_servesr/:id```- remove a server member or delete own membership to a server```#destroy```
 
 ## ```channels```
 * ```GET /api/channels/:id``` - returns details and messages of a specific channel ```#show```
