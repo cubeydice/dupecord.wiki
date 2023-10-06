@@ -1,5 +1,6 @@
 ```
-{ entities: {
+{ 
+ entities: {
   users: {
     1: { id: 1,
     username: "dupe",
@@ -118,15 +119,15 @@
       created_at: "2023-09-28T12:05:01Z",
     },
   },
-  },
-  ui: {
+ },
+ ui: {
     loading: true/false,
     modal: true/false
-  },  
-  errors: {
+ },  
+ errors: {
     login: ["Incorrect credential/password combination"],
     messageForm: ["Message body cannot be blank"],
-  },
-  session: { currentUserId: 2 }
+ },
+ session: { currentUserId: 2 }
 }
 ```
