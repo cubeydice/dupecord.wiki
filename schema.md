@@ -20,14 +20,14 @@
 - `has_many :frienders, through :friends`
 - `has_many :friendees, through :friends`
 ## servers
-| column name   | data type | constraints                |
-|---------------|-----------|----------------------------|
-| `id`          | bigint    | not null, primary key      |
-| `name`        | string    | not null                   |
-| `owner_id`    | bigint    | not null, indexed          |
-| `icon_url`    | string    |                            |
-| `invite_code` | string    |                            |
-| `created_at`  | datetime  | not null                   |
+| column name   | data type | constraints                   |
+|---------------|-----------|-------------------------------|
+| `id`          | bigint    | not null, primary key         |
+| `name`        | string    | not null                      |
+| `owner_id`    | bigint    | not null, indexed, foreign key|
+| `icon_url`    | string    |                               |
+| `invite_code` | string    |                               |
+| `created_at`  | datetime  | not null                      |
 - `has_many :users, through: :user_servers`
 - `has_many :channels`
 - `belongs_to :owner`
@@ -47,7 +47,7 @@
 | column name       | data type | constraints           |
 |-------------------|-----------|-----------------------|
 | `id`              | bigint    | not null, primary key |
-| `user_id`         | bigint    | not null              |
+| `user_id`         | bigint    | not null, foreign key |
 | `messageable_id`  | bigint    | not null              |
 | `content`         | text      | not null              |
 | `messageable_type`| text      | not null              |
@@ -57,20 +57,20 @@
 | column name    | data type | constraints             |
 |----------------|-----------|-------------------------|
 | `id`           | bigint    | not null, primary key   |
-| `friendship_id`| bigint    | not null                |
+| `friendship_id`| bigint    | not null, foreign key   |
 | `created_at`   | datetime  | not null                |
 - `belongs_to :friendship, class_name: friends`
 - `has_many :messages`
 
 # Join Tables
 ## user_server
-| column name | data type | constraints           |
-|-------------|-----------|-----------------------|
-| `id`        | bigint    | not null, primary key |
-| `user_id`   | bigint    | not null, indexed     |
-| `server_id` | bigint    | not null, indexed     |
-| `group_id`  | bigint    |                       |
-| `created_at`| datetime  | not null              |
+| column name | data type | constraints                   |
+|-------------|-----------|-------------------------------|
+| `id`        | bigint    | not null, primary key         |
+| `user_id`   | bigint    | not null, indexed, foreign key|
+| `server_id` | bigint    | not null, indexed, foreign key|
+| `group_id`  | bigint    |                               |
+| `created_at`| datetime  | not null                      |
 - `belongs_to :server`
 - `belongs_to :user`
 - index on `[:server_id, :user_id], unique: true`
@@ -78,8 +78,8 @@
 | column name    | data type | constraints           |
 |----------------|-----------|-----------------------|
 | `id`           | bigint    | not null, primary key |
-| `friender_id`  | bigint    | not null, indexed     |
-| `friendee_id`  | bigint    | not null, indexed     |
+| `friender_id`  | bigint    | not null, indexed, foreign key     |
+| `friendee_id`  | bigint    | not null, indexed, foreign key     |
 | `status`       | bigint    | not null, indexed     |
 | `created_at`   | datetime  | not null              |
 - index on `[:friender_id, :friendee_id], unique: true`
