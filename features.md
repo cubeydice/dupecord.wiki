@@ -26,7 +26,6 @@ dupecord is an instant messaging platform for users to communicate with each oth
 - Users can create, edit, or delete their messages
 - Users can message other users directly in real-time
 - Users can message other users within channels
-- Users can search servers/channels for messages
 
 ## 6. Friends (2 days)
 - Users can add or remove friends
