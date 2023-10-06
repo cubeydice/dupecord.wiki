@@ -1,26 +1,26 @@
 # Frontend Routes
 
 ## Splash
-* /
+* `/`
 
 ## Authentication Routes
-* /login
+* `/login`
     - SessionForm
-* /register
+* `/register`
     - SessionForm
 
 ## Main Application Routes (logged-in)
-* /
+* `/`
     - SidebarComponent
-* /channels/@me
+* `/channels/@me`
     - ProfileComponent
     - FriendIndex
     - FriendShow
     - DirectMessageComponent
     - MessageShow
-* /channels/@me/:userId
+* `/channels/@me/:userId`
     - ProfileComponent
-* /channels/:serverId/:channelId
+* `/channels/:serverId/:channelId`
     - ChannelShow
     - ChannelForm
     - MessageShow
