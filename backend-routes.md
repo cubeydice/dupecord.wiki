@@ -17,16 +17,15 @@
 
 ## ```server```
 * ```GET /api/servers``` - returns list of servers current user is part of ```#index```
-* ```GET /api/servers/:id``` - returns details (including channels) of a specific server ```#show```
+* ```GET /api/servers/:id``` - returns details (including channels and members) of a specific server ```#show```
 * ```POST /api/servers``` - create a new server ```#create```
 * ```PATCH /api/servers/:id``` - update server details (if user is owner) ```#update```
 * ```DELETE /api/servers/:id``` - delete server (if user is the owner) ```#destroy```
 
 ## ```user_server```
-* ```GET /api/user_server/:id/``` - returns list of members in a server ```#index```
-* ```POST /api/user_server/:id/users/:user_id/invite``` - invite a user to a server ```#create```
-* ```POST /api/user_server/:id/users/:user_id/join``` - join a server using an invite ```#update```
-* ```DELETE /api/user_server/:id/users/:user_id/```- delete a server member ```#destroy```
+* ```POST /api/user_server/:id/invite``` - invite a user to a server ```#create```
+* ```POST /api/user_server/:id/join``` - join a server using an invite ```#update```
+* ```DELETE /api/user_server/:id/users/:user_id/```- remove a server member or delete own membership to a server```#destroy```
 
 ## ```channels```
 * ```GET /api/channels/:id``` - returns details and messages of a specific channel ```#show```
