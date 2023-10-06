@@ -1,5 +1,7 @@
 Welcome to the dupecord wiki!
 
+[live dupecord](http://www.google.com)
+
 # dupecord design docs
 - [Feature List](https://github.com/cubeydice/dupecord/wiki/features)
 - [Schema](https://github.com/cubeydice/dupecord/wiki/schema)
