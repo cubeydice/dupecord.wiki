@@ -80,7 +80,7 @@
 - `user_id` references `:users`
 - `belongs_to :server`
 - `server_id` references `:servers`
-- index on `[:server_id, :user_id], unique: true`
+- index on `[:user_id, :group_id, :server_id], unique: true`
 ## friends
 | column name    | data type | constraints                     |
 |----------------|-----------|---------------------------------|
