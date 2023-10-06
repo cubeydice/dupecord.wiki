@@ -103,7 +103,7 @@
       created_at: "2023-09-28T12:05:01Z",
     },
   },
-  direct_messages: {
+  directMessages: {
     1: {
       id: 1,
       friendship_id: 1,
