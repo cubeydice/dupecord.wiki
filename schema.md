@@ -57,6 +57,8 @@
 - `belongs_to :user`
 - `user_id` references `:users`
 - `messages` is polymorphic for `:channels` and `:direct_messages`
+- `belongs_to :channels`
+- `belongs_to :direct_messages`
 ## direct_messages
 | column name    | data type | constraints             |
 |----------------|-----------|-------------------------|
