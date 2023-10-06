@@ -35,7 +35,7 @@
 | column name | data type | constraints             |
 |-------------|-----------|-------------------------|
 | `id`        | bigint    | not null, primary key   |
-| `server_id` | bigint    | not null                |
+| `server_id` | bigint    | not null, foreign key   |
 | `name`      | string    | not null                |
 | `category`  | bigint    | not null                |
 | `type`      | string    | not null                |
@@ -49,8 +49,8 @@
 | `id`              | bigint    | not null, primary key |
 | `user_id`         | bigint    | not null, foreign key |
 | `messageable_id`  | bigint    | not null              |
-| `content`         | text      | not null              |
 | `messageable_type`| text      | not null              |
+| `content`         | text      | not null              |
 | `created_at`      | datetime  | not null              |
 - `belongs_to :user`
 ## direct_messages
@@ -75,13 +75,13 @@
 - `belongs_to :user`
 - index on `[:server_id, :user_id], unique: true`
 ## friends
-| column name    | data type | constraints           |
-|----------------|-----------|-----------------------|
-| `id`           | bigint    | not null, primary key |
-| `friender_id`  | bigint    | not null, indexed, foreign key     |
-| `friendee_id`  | bigint    | not null, indexed, foreign key     |
-| `status`       | bigint    | not null, indexed     |
-| `created_at`   | datetime  | not null              |
+| column name    | data type | constraints                     |
+|----------------|-----------|---------------------------------|
+| `id`           | bigint    | not null, primary key           |
+| `friender_id`  | bigint    | not null, indexed, foreign key  |
+| `friendee_id`  | bigint    | not null, indexed, foreign key  |
+| `status`       | bigint    | not null, indexed               |
+| `created_at`   | datetime  | not null                        |
 - index on `[:friender_id, :friendee_id], unique: true`
 - `has_one :direct_message, class_name :direct_messages`
 - `belongs_to :friender, class_name :User`
