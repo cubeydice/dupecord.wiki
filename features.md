@@ -17,14 +17,14 @@ dupecord, a discord clone
 - Owners of servers can create or delete channels
 - Owners can assign a custom category to a channel
 
-## 4. Real-time Messaging
+## 4. Real-time Messaging (3 days)
 Text-based channels for group and private messaging
 - Real-time private direct messaging between friends
 - Real-time messaging within server channels
 - Users can create, edit, or delete their messages
 - Message history and search functionality
 
-## 5. Friends
+## 5. Friends (2 days)
 - Users can add or remove friends
 - Users can block other users
 - Friends have a status of 'Invited', 'Pending', or 'Blocked'
