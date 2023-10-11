@@ -1,6 +1,6 @@
 Welcome to the dupecord wiki!
 
-# [live dupecord](http://www.google.com)
+# [live dupecord](https://dupecord.onrender.com/)
 
 # dupecord design docs
 - [feature list](https://github.com/cubeydice/dupecord/wiki/features)
