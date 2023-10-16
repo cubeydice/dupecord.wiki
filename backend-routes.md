@@ -28,7 +28,6 @@
 * ```DELETE /api/user_servesr/:id```- remove a server member or delete own membership to a server```#destroy```
 
 ## ```channels```
-* ```GET /api/channels/:id``` - returns details and messages of a specific channel ```#show```
 * ```POST /api/channels``` - create a new channel (if user has permission) ```#create```
 * ```PATCH /api/channels/:id``` update channel details (if user has permission) ```#update```
 * ```DELETE /api/channels/:id``` delete a channel (if user has permission) ```#destroy```
