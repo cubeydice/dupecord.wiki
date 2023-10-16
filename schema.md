@@ -38,8 +38,7 @@
 | `id`        | bigint    | not null, primary key   |
 | `server_id` | bigint    | not null, foreign key   |
 | `name`      | string    | not null                |
-| `category`  | bigint    | not null                |
-| `type`      | string    | not null                |
+| `category`  | string    | not null                |
 | `topic`     | string    | not null                |
 | `created_at`| datetime  | not null                |
 - `belongs_to :server`
